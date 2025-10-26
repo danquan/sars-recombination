@@ -78,6 +78,8 @@ def makeExamples(myS, myB, myC, myD, myF, myT, mym, myM, myR, mySep):
                     nodeToDiffs[splitLine[0]] = []
                 else:
                     nodeToDiffs[splitLine[0]] = splitLine[1].split(',')
+                    if nodeToDiffs[splitLine[0]][-1] == '':
+                        nodeToDiffs[splitLine[0]] = nodeToDiffs[splitLine[0]][:-1]
 
     sampleToSeq = {}
     if myF != '':
