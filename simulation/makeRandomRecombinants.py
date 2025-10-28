@@ -56,15 +56,19 @@ def makeExamples(myS, myB, myC, myD, myF, myT, mym, myM, myR, mySep):
 
     ### Read in reference sequence
     posToRef = {}
+    refSequence = ""
     with open(myR) as f:
         for line in f:
             l = line.strip()
             if not l.startswith('>'):
                 myReference = l.upper()
-                for i in range(0,len(myReference)):
-                    posToRef[i] = myReference[i]
+                # for i in range(0,len(myReference)):
+                #     posToRef[i] = myReference[i]
+                refSequence += myReference
             else:
                 myRefName = l[1:]
+    for i in range(0,len(refSequence)):
+        posToRef[i] = refSequence[i]
     sys.stderr.write("Finished reading in reference.\n")
 
 
@@ -166,10 +170,10 @@ def makeExamples(myS, myB, myC, myD, myF, myT, mym, myM, myR, mySep):
     sys.stderr.write("Finished generating recombinant sequences.\n")
 
     bpToHeader = {}
-    bpToHeader[1] = 'recombinant_sample\tparent1\tparent2\tgenetic_distance\tmutations_in_recomb_tract\tbp1\n'
-    bpToHeader[2] = 'recombinant_sample\tparent1\tparent2\tgenetic_distance\tmutations_in_recomb_tract\tbp1\tbp2\n'
-    bpToHeader[3] = 'recombinant_sample\tparent1\tparent2\tgenetic_distance\tmutations_in_recomb_tract\tbp1\tbp2\tbp3\n'
-    bpToHeader[4] = 'recombinant_sample\tparent1\tparent2\tgenetic_distance\tmutations_in_recomb_tract\tbp1\tbp2\tbp3\tbp4\n'
+    bpToHeader[1] = 'recombinant_sample\tparent1\tparent2\tbp1\tgenetic_distance\tmutations_in_recomb_tract\n'
+    bpToHeader[2] = 'recombinant_sample\tparent1\tparent2\tbp1\tbp2\tgenetic_distance\tmutations_in_recomb_tract\n'
+    bpToHeader[3] = 'recombinant_sample\tparent1\tparent2\tbp1\tbp2\tbp3\tgenetic_distance\tmutations_in_recomb_tract\n'
+    bpToHeader[4] = 'recombinant_sample\tparent1\tparent2\tbp1\tbp2\tbp3\tbp4\tgenetic_distance\tmutations_in_recomb_tract\n'
 
     ### Write our MSA, which we will use to create a VCF to add to the starting .pb via faToVcf and UShER
     myOutMSA = '>'+myRefName+'\n'+myReference+'\n'
